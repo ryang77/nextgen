@@ -1,0 +1,22 @@
+{
+  "data_root": "/path/to/DeNoise/16khz",
+  "cli_dir": "./cli",
+  "out": "runs/baseline",
+  "epochs": 30,
+  "batch_size": 8,
+  "lr": 0.001,
+  "clip": 10.0,
+  "crop_sec": 4.0,
+  "workers": 3,
+  "seed": 0,
+  "split_seed": 0,
+  "n_dev_speakers": 2,
+  "dev_speakers": [
+    "p256",
+    "p287"
+  ],
+  "limit_files": 0,
+  "dev_full_n": 40,
+  "resume": true,
+  "n_params": 5637635
+}

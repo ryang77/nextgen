@@ -1,0 +1,97 @@
+[
+  {
+    "stage": "resources",
+    "exit_code": 0,
+    "seconds": 20.252304792404175,
+    "command": [
+      "python",
+      "scripts/measure_resources.py",
+      "--out",
+      "./runs/clean_preservation_20261030/resources.json",
+      "--train-batch-sizes",
+      "8",
+      "--clean-loss-weight",
+      ".1"
+    ]
+  },
+  {
+    "stage": "training",
+    "exit_code": 0,
+    "seconds": 7489.211034536362,
+    "command": [
+      "python",
+      "scripts/train.py",
+      "--data-root",
+      "/path/to/DeNoise/16khz",
+      "--train-manifest",
+      "./runs/clean_preservation_20261030/train.txt",
+      "--dev-manifest",
+      "./runs/clean_preservation_20261030/dev.txt",
+      "--out",
+      "./runs/clean_preservation_20261030/model",
+      "--epochs",
+      "30",
+      "--batch-size",
+      "8",
+      "--lr",
+      ".001",
+      "--crop-sec",
+      "4",
+      "--workers",
+      "3",
+      "--seed",
+      "0",
+      "--device",
+      "cuda",
+      "--clean-loss-weight",
+      ".1"
+    ]
+  },
+  {
+    "stage": "output_checks",
+    "exit_code": 0,
+    "seconds": 5.070284843444824,
+    "command": [
+      "python",
+      "scripts/validate_checkpoint.py",
+      "--checkpoint",
+      "./runs/clean_preservation_20261030/model/best.safetensors",
+      "--device",
+      "cuda",
+      "--out",
+      "./runs/clean_preservation_20261030/validation.json"
+    ]
+  },
+  {
+    "stage": "cli_evaluation",
+    "exit_code": 0,
+    "seconds": 154.36819791793823,
+    "command": [
+      "python",
+      "scripts/evaluate_run.py",
+      "--checkpoint",
+      "./runs/clean_preservation_20261030/model/best.safetensors",
+      "--dev-dir",
+      "./runs/clean_preservation_20261030/model/dev",
+      "--out",
+      "./runs/clean_preservation_20261030/evaluation",
+      "--device",
+      "cuda"
+    ]
+  },
+  {
+    "stage": "comparison",
+    "exit_code": 0,
+    "seconds": 0.2624528408050537,
+    "command": [
+      "python",
+      "scripts/summarize_results.py",
+      "--run",
+      "./runs/baseline",
+      "--comparison",
+      "./runs/clean_preservation_20261030/evaluation",
+      "--out",
+      "./runs/clean_preservation_20261030/comparison"
+    ]
+  }
+]

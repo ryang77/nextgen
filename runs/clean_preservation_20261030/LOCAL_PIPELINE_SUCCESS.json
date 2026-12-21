@@ -1,0 +1,7 @@
+{
+  "local_checks_passed": true,
+  "server_submitted": false,
+  "checkpoint_sha256": "7fb67c3fb9a081d5d2b76d84303ee8077802b9931977af828f66ecbd65a1ef10",
+  "bundle": "./runs/clean_preservation_20261030/bundle/submission",
+  "report_written": false
+}

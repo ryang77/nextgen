@@ -1,0 +1,2 @@
+6dae3ebe803ac6aff026b3e3325be5cb65c7b4a783c029ea80f5f668ab44ab69  pretrained/nextgen72_max.safetensors
+5713675d97959a1f7c9c3e3e2dd67daf3601d3368c74e4d479d5dc06e139723c  pretrained/nextgen72_last.pt
