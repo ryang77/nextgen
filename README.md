@@ -28,7 +28,7 @@ are measured on different evaluation sets.
 
 ## Architecture
 
-![NEXTGEN V6 MAX architecture showing the encoder skip, 48 dual-path blocks and three prediction heads](docs/nextgen-architecture.svg)
+![NEXTGEN V6 MAX architecture showing the encoder skip, 48 dual-path blocks and three prediction heads](docs/nextgen-architecture.svg?v=9acc5dbd)
 
 The magnitude and phase heads reconstruct a first estimate of the speech spectrum. The filter head predicts 25 complex weights per bin. Applying those weights to a 5 × 5 neighborhood of the **original noisy spectrum** gives the residual added before the inverse STFT.
 
