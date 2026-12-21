@@ -28,28 +28,9 @@ are measured on different evaluation sets.
 
 ## Architecture
 
-```mermaid
-flowchart TD
-    A[Noisy waveform] --> B[STFT · complex spectrum]
-    B --> C[Power-compressed complex features]
-    C --> D[Dense convolutional encoder]
-    D --> E[Frequency downsampling]
-    E --> F[48 dual-path time-frequency Transformer blocks]
-    F --> G[Upsample + encoder skip]
-    D --> G
-    G --> H[Magnitude gain decoder]
-    G --> I[Phase correction decoder]
-    G --> J[25-tap complex filter coefficients]
-    H --> K[Complex spectrum estimate]
-    I --> K
-    B --> K
-    B --> L[Complex residual filtering]
-    J --> L
-    K --> M[Sum complex estimates]
-    L --> M
-    M --> N[Inverse STFT]
-    N --> O[Enhanced waveform]
-```
+![NEXTGEN V6 MAX architecture showing the encoder skip, 48 dual-path blocks and three prediction heads](docs/nextgen-architecture.svg)
+
+The magnitude and phase heads reconstruct a first estimate of the speech spectrum. The filter head predicts 25 complex weights per bin. Applying those weights to a 5 × 5 neighborhood of the **original noisy spectrum** gives the residual added before the inverse STFT.
 
 The model contains:
 
